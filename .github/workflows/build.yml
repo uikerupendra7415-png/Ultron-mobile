@@ -8,7 +8,7 @@ on:
         default: true
   push:
     paths:
-      - 'OpenUltron-Mobile-Source.zip'
+      - OpenUltron-Mobile-Source(2).zip
       - 'app/**'
       - 'scripts/**'
       - '*.gradle.kts'
@@ -29,9 +29,9 @@ jobs:
         run: |
           if [[ -f settings.gradle.kts ]]; then
             echo "dir=." >> "$GITHUB_OUTPUT"
-          elif [[ -f OpenUltron-Mobile-Source.zip ]]; then
+          elif [[ -f "OpenUltron-Mobile-Source(2).zip" ]]; then
             mkdir -p build-source
-            unzip -q OpenUltron-Mobile-Source.zip -d build-source
+            unzip -q "OpenUltron-Mobile-Source(2).zip" -d build-source
             test -f build-source/settings.gradle.kts
             echo "dir=build-source" >> "$GITHUB_OUTPUT"
           else
